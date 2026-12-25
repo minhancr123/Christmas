@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05091b" />
+    <meta
+      name="description"
+      content="Một món quà Giáng sinh nhỏ — cô gái bé nhỏ đứng giữa mùa đông, có tuyết, có cây thông và một lá thư gửi riêng em."
+    />
+    <meta property="og:title" content="Merry Christmas, em yêu ✦" />
+    <meta property="og:description" content="Một món quà Giáng sinh nhỏ, có tuyết, có cây thông và có em." />
+    <meta property="og:type" content="website" />
+    <title>Merry Christmas, em yêu ✦</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ─────────────── 3D scene ─────────────── -->
+      <canvas
+        id="scene"
+        aria-label="Khung cảnh Giáng sinh 3D: cô gái nhỏ đứng giữa tuyết trước cây thông, có thể kéo để xoay 360 độ"
+      ></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <!-- ─────────────── HUD after opening the gift ─────────────── -->
+      <div id="ui" class="ui" inert>
+        <header class="topbar">
+          <div class="brand" aria-label="Merry Christmas">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2.6l2.5 6.2 6.7.5-5.1 4.3 1.6 6.5L12 16.7 6.3 20.1l1.6-6.5L2.8 9.3l6.7-.5L12 2.6z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__title">Merry Christmas</span>
+              <span class="brand__sub" data-bind="brandSub"></span>
+            </span>
+          </div>
+
+          <div class="top-actions">
+            <button
+              id="musicBtn"
+              class="pill music-btn"
+              type="button"
+              aria-pressed="true"
+              aria-label="Tắt nhạc"
+              title="Tắt / bật nhạc"
+            >
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="music-label">Nhạc</span>
+            </button>
+            <button id="letterBtn" class="pill pill--gold" type="button" aria-haspopup="dialog">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M4.5 6.8h15a1.5 1.5 0 011.5 1.5v7.4a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 15.7V8.3a1.5 1.5 0 011.5-1.5z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+                <path d="M3.6 8.2L12 13.4l8.4-5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 13.4c-.7-1.6-3.5-1.4-3.5.5 0 1.4 2.2 2.7 3.5 3.6 1.3-.9 3.5-2.2 3.5-3.6 0-1.9-2.8-2.1-3.5-.5z" fill="currentColor" opacity=".85" />
+              </svg>
+              <span class="letter-label">
+                <span class="letter-label__long" data-bind="letterButton"></span>
+                <span class="letter-label__short" data-bind="letterButtonShort"></span>
+              </span>
+            </button>
+          </div>
+        </header>
+
+        <div id="bubble" class="bubble" role="status" aria-live="polite">
+          <p id="bubbleText"></p>
+        </div>
+
+        <footer class="bottombar">
+          <div class="hint" aria-hidden="true">
+            <span class="hint__mouse"><i></i></span>
+            <span class="hint__desktop" data-bind="hintDesktop"></span>
+            <span class="hint__mobile" data-bind="hintMobile"></span>
+          </div>
+          <div class="site-signature">made with <span>♥</span> &amp; three.js</div>
+        </footer>
+      </div>
+
+      <div id="hearts" class="hearts-layer" aria-hidden="true"></div>
+
+      <!-- ─────────────── Intro cover ─────────────── -->
+      <section id="intro" class="intro" aria-labelledby="introTitle">
+        <div class="intro__glow intro__glow--one" aria-hidden="true"></div>
+        <div class="intro__glow intro__glow--two" aria-hidden="true"></div>
+        <div class="intro__ring intro__ring--one" aria-hidden="true"></div>
+        <div class="intro__ring intro__ring--two" aria-hidden="true"></div>
+
+        <span class="intro__spark intro__spark--1" aria-hidden="true">✦</span>
+        <span class="intro__spark intro__spark--2" aria-hidden="true">✧</span>
+        <span class="intro__spark intro__spark--3" aria-hidden="true">✦</span>
+        <span class="intro__spark intro__spark--4" aria-hidden="true">✧</span>
+        <span class="intro__spark intro__spark--5" aria-hidden="true">✦</span>
+        <span class="intro__spark intro__spark--6" aria-hidden="true">·</span>
+
+        <div class="intro__inner">
+          <p class="intro__eyebrow">
+            <span aria-hidden="true">✦</span>
+            <span data-bind="introEyebrow"></span>
+            <span aria-hidden="true">✦</span>
+          </p>
+
+          <h1 id="introTitle" class="intro__title">
+            <span class="intro__title-merry">Merry</span>
+            <em class="intro__title-christmas">Christmas</em>
+          </h1>
+
+          <p class="intro__script">gửi <span data-bind="herName"></span>,</p>
+
+          <p class="intro__desc" data-bind="introDescription"></p>
+
+          <button id="openBtn" class="btn-gift" type="button" disabled>
+            <span class="btn-gift__label" data-bind="introButton">Mở món quà</span>
+            <svg class="btn-gift__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <p class="intro__note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 9.8v4.4h3.4l4.1 3.3V6.5L7.4 9.8H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M15.2 9.2a4 4 0 010 5.6M17.8 6.8a7.4 7.4 0 010 10.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span data-bind="introNote"></span>
+          </p>
+
+          <p id="introError" class="intro__error" role="alert" hidden>
+            Trình duyệt chưa hiển thị được khung cảnh 3D. Hãy mở bằng Chrome / Safari / Edge mới nhất nhé — hoặc
+            <button type="button" id="fallbackLetterBtn" class="link-btn">đọc lá thư của anh</button>.
+          </p>
+        </div>
+
+        <div class="intro__footer" aria-hidden="true">
+          <span>25 · 12</span>
+          <span class="intro__footer-line"></span>
+          <span>for you, always</span>
+        </div>
+      </section>
+
+      <!-- ─────────────── The letter ─────────────── -->
+      <div id="letterModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="letterTitle" aria-hidden="true">
+        <div class="modal__backdrop" data-close></div>
+        <div class="letter-wrap">
+          <button class="modal__close" type="button" data-close aria-label="Đóng lá thư">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <article class="letter-card" role="document" tabindex="-1">
+            <div class="letter-card__seal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l2.4 5.9 6.4.5-4.9 4.1 1.5 6.2L12 16.5 6.6 19.7l1.5-6.2-4.9-4.1 6.4-.5L12 3z" fill="currentColor" />
+              </svg>
+            </div>
+            <p class="letter-card__eyebrow" data-bind="letterEyebrow"></p>
+            <h2 id="letterTitle" class="letter-card__title">
+              <span data-bind="letterTitleLead"></span> <em data-bind="letterTitleItalic"></em>
+            </h2>
+
+            <div class="letter-body">
+              <p class="letter-body__salutation" data-bind="letterSalutation"></p>
+              <div id="letterParagraphs"></div>
+              <p class="letter-body__signoff" data-bind="letterSignoff"></p>
+              <p class="letter-body__signature" data-bind="letterSignature"></p>
+            </div>
+
+            <div class="letter-card__footer">
+              <p class="letter-card__note">
+                <span aria-hidden="true">✦</span>
+                <span data-bind="letterFooterNote"></span>
+              </p>
+              <button class="letter-close-btn" type="button" data-close>
+                <span data-bind="letterCloseButton"></span>
+                <span aria-hidden="true">♡</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <div style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:24px;background:#05091b;color:#f8f1e4;text-align:center;font-family:Georgia,serif;font-size:20px">
+        Món quà nhỏ này cần JavaScript để hiện ra. Hãy bật JavaScript rồi tải lại trang nhé ♥
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
